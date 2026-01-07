@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pranktag</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* РАЗМЫТЫЙ ФОН ИЗ image.jpg */
+.background {
+  position: absolute;
+  inset: 0;
+  background-image: url('image.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px);
+  transform: translateZ(0);
+  z-index: -2;
+}
+
+/* лёгкое затемнение */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  z-index: -1;
+}
+
+/* КРУЖОК БЕЗ РАМКИ И HALO */
+.circle-img {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background-image: url('image.jpg');
+  background-size: cover;
+  background-position: center;
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+/* КНОПКА БЕЗ АНИМАЦИЙ */
+.telegram-btn {
+  position: absolute;
+  bottom: 40px;
+  padding: 12px 26px;
+  font-size: 18px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50px;
+  color: #111;
+  text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <div class="circle-img"></div>
+
+  <a class="telegram-btn" href="https://t.me/pranktag" target="_blank">
+    🔇 ЗАГЛУШИТЬ ЗВУК
+  </a>
+
+  <audio id="myAudio" loop>
+    <source src="audio.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const audio = document.getElementById('myAudio');
+
+document.body.addEventListener('click', () => {
+  audio.currentTime = 0;
+  audio.play();
+});
+</script>
+
+</body>
+</html>
